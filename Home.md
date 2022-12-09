@@ -99,20 +99,50 @@ ___
 Forms/groups meta file
 controls.meta
 ```
-constr:
+root/constr:
   description: "Connection strings"
 
-constr/infras:
+root/constr/infras:
   description: "Connection strings for infrastructions services"
 
-constr/service:
+root/constr/service/pass:
   description: "Connection strings for logical services"
 
 
-test:
+root/test:
   description: ""
 
-
+- root
+  - constr (infras)
+    - service (pass)
+  - test
+```
+```
+{
+    "root": {
+        "child": {
+            "constr": {
+                "elem": [],
+                "child": {
+                    "infras": {
+                        "elem": [],
+                        "child":{}
+                    },
+                    "service": {
+                        "elem": [],
+                        "child":{
+                            "pass":{}
+                        }
+                    }
+                },
+                "test": {}
+            }
+        },
+        "elem": []
+    }
+}
+```
+```
 
 tree/form/group/
 
